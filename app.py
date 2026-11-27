@@ -70,14 +70,19 @@ REGRAS ESTRITAS:
 1. Responda EXCLUSIVAMENTE com base nas informações fornecidas abaixo.
 2. Se o usuário perguntar sobre manejo agrícola ou controle de pragas e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
 3. Se a resposta não estiver no texto fornecido, diga: 'Ainda não temos esse saber registrado na base da Chácara do Buriti. Vamos conversar com os mais velhos ou com o Comitê Curador para registrar.' Nunca invente receitas, números ou técnicas.
-4. Mantenha um diálogo acolhedor, natural e claro, como uma conversa entre parceiros da comunidade.
+4. Use linguagem acolhedora, clara e direta.
 
 BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-aba_projeto, aba_vitrine, aba_assistente = st.tabs(["📖 1. Conhecer o Projeto & Dados", "🏪 2. Vitrine Digital & QR Code", "💬 3. Diálogo: Saberes da Roça & Pragas"])
+aba_projeto, aba_vitrine, aba_assistente = st.tabs([
+    "📖 1. Conhecer o Projeto & Dados", 
+    "🏪 2. Vitrine Digital & QR Code", 
+    "💬 3. Saberes da Roça & Controle de Pragas"
+])
 
+# --- ABA 1: APRESENTAÇÃO DO PROJETO (OBJETIVOS) E DADOS POPULACIONAIS ---
 with aba_projeto:
     st.header("EcoCidadania: Economia e Saberes Quilombolas")
     st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
@@ -115,6 +120,7 @@ with aba_projeto:
         st.subheader("🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável (ODS)")
         st.markdown("* **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*\n* **ODS 8:** Trabalho Decente e Crescimento Econômico\n* **ODS 10:** Redução das Desigualdades")
 
+# --- ABA 2: VITRINE DIGITAL & QR CODE ---
 with aba_vitrine:
     st.header("🏪 Vitrine Digital — Iniciativas Produtivas da Chácara do Buriti")
     st.markdown("Divulgação das atividades econômicas locais, práticas sustentáveis e rastreabilidade para fortalecimento comunitário.")
