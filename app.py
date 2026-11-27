@@ -148,6 +148,4 @@ with aba_vitrine:
     col_in1, col_in2, col_in3 = st.columns(3)
     categoria_img = col_in1.selectbox("Categoria do Produto:", opcoes_cat)
     produto = col_in2.text_input("Nome do Produto:", value="Pão Caseiro Tradicional da Padaria Vó Arlinda")
-    produtor = col_in3.text_input("Família / Grupo Produtor:", value="Associação das Mulheres — Chácara do Buriti")
-    
-    if st.button("Gerar QR Code e Simular Tela do Comprador", type="primary"):
+    produtor = col_in3.text_input("Família / Grupo Produtor:", value="Associação das Mulheres — Chácara do Buriti
