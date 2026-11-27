@@ -32,7 +32,6 @@ def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
             continue
     raise Exception(f"Servidores gratuitos ocupados no momento. Tente novamente em alguns segundos. ({ultimo_erro})")
 
-# Puxa a chave automaticamente do cofre (Secrets)
 api_key = st.secrets.get("GEMINI_API_KEY", "")
 
 with st.sidebar:
@@ -85,19 +84,16 @@ BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-# Criação das Abas Principais
 aba_vitrine_dados, aba_projeto, aba_assistente = st.tabs([
     "🏪 Vitrine Digital & Dados do Território",
     "📖 Conhecer o Projeto (EcoCidadania)", 
     "💬 Assistente da Roça e Cultura"
 ])
 
-# --- ABA 1: VITRINE DIGITAL INTEGRADA AOS DADOS POPULACIONAIS ---
 with aba_vitrine_dados:
     st.header("🏪 Vitrine Digital & Indicadores — Chácara do Buriti (MS)")
     st.markdown("Conheça a sociobiodiversidade, o perfil demográfico e os produtos sustentáveis da nossa comunidade quilombola.")
 
-    # Bloco Superior: Dados Populacionais (Tabela 10090 - IBGE / OCMS)
     with st.container(border=True):
         st.subheader("📊 Retrato Demográfico do Território (IBGE - Tabela 10090 | OCMS)")
         c_m1, c_m2, c_m3, c_m4 = st.columns(4)
@@ -115,7 +111,6 @@ with aba_vitrine_dados:
 
     st.divider()
 
-    # Bloco Intermediário: Vitrine de Iniciativas Produtivas
     st.subheader("🥖🌿 Iniciativas Produtivas em Destaque")
     v1, v2, v3 = st.columns(3)
     
@@ -142,7 +137,6 @@ with aba_vitrine_dados:
 
     st.divider()
 
-    # Bloco Inferior: Gerador de Etiqueta QR Code com Dados Territoriais
     st.subheader("🏷️ Gerador de Etiqueta QR Code (Comunicação & Rastreabilidade)")
     st.caption("Gere uma etiqueta inteligente que conecta o produto ao perfil territorial e cultural da Chácara do Buriti.")
     
@@ -180,5 +174,11 @@ with aba_vitrine_dados:
             except Exception as erro:
                 st.error(f"⚠️ {erro}")
 
-# --- ABA 2: CONHECER O PROJETO (ECOCIDADANIA) ---
 with aba_projeto:
+    st.header("EcoCidadania: Economia e Saberes Quilombolas")
+    st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
+    st.divider()
+
+    col_esq, col_dir = st.columns(2)
+    with col_esq:
+        st.subheader("🎯 Problema a Resolver")
