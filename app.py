@@ -8,7 +8,7 @@ import time
 st.set_page_config(page_title="EcoCidadania | Saberes e Vitrine Quilombola", page_icon="🌱", layout="wide")
 
 st.title("🌱 EcoCidadania: Economia e Saberes Quilombolas")
-st.caption("Dados públicos (OCMS/IBGE), inteligência artificial e vitrine digital para o desenvolvimento sustentável — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
+st.caption("Dados públicos (OCMS/IBGE), inteligência artificial e comunicação para o desenvolvimento sustentável — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
 
 MODELOS_RESERVA = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-pro"]
 
@@ -56,7 +56,7 @@ with st.sidebar:
     )
     
     saber_amarelo = st.text_area(
-        "🟡 Nível Amarelo (Restrito - Manejo & Planejamento):",
+        "🟡 Nível Amarelo (Restrito - Manejo & Controle de Pragas):",
         value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante. Estratégia: superar a ausência de divulgação em veículos locais com vitrines digitais e etiquetas QR Code.",
         height=130
     )
@@ -76,7 +76,7 @@ instrucao_sistema = f"""
 Você é o assistente técnico e cultural do projeto EcoCidadania na Comunidade Quilombola Chácara do Buriti (Campo Grande - MS).
 REGRAS ESTRITAS:
 1. Responda EXCLUSIVAMENTE com base nas informações fornecidas abaixo.
-2. Se o usuário perguntar sobre manejo agrícola e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
+2. Se o usuário perguntar sobre manejo agrícola ou controle de pragas e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
 3. Se a resposta não estiver no texto fornecido, diga: 'Ainda não temos esse saber registrado na base da Chácara do Buriti. Vamos conversar com os mais velhos ou com o Comitê Curador para registrar.' Nunca invente receitas, números ou técnicas.
 4. Use linguagem acolhedora, clara e direta.
 
@@ -84,25 +84,32 @@ BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-aba_vitrine_dados, aba_projeto, aba_assistente = st.tabs([
-    "🏪 Vitrine Digital & Dados do Território",
-    "📖 Conhecer o Projeto (EcoCidadania)", 
-    "💬 Assistente da Roça e Cultura"
+# Ordem definida: 1º Projeto e Dados | 2º Vitrine | 3º Saberes e Controle de Pragas
+aba_projeto, aba_vitrine, aba_assistente = st.tabs([
+    "📖 1. Conhecer o Projeto & Dados", 
+    "🏪 2. Vitrine Digital & QR Code",
+    "💬 3. Saberes da Roça & Controle de Pragas"
 ])
 
-with aba_vitrine_dados:
-    st.header("🏪 Vitrine Digital & Indicadores — Chácara do Buriti (MS)")
-    st.markdown("Conheça a sociobiodiversidade, o perfil demográfico e os produtos sustentáveis da nossa comunidade quilombola.")
+# --- ABA 1: APRESENTAÇÃO DO PROJETO E DADOS POPULACIONAIS ---
+with aba_projeto:
+    st.header("EcoCidadania: Economia e Saberes Quilombolas")
+    st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
+    
+    st.divider()
 
+    # Dados Populacionais (Tabela 10090 - IBGE / OCMS)
     with st.container(border=True):
         st.subheader("📊 Retrato Demográfico do Território (IBGE - Tabela 10090 | OCMS)")
+        st.caption("Contextualização territorial da Comunidade Quilombola Chácara do Buriti (Zona Rural — Campo Grande/MS)")
+        
         c_m1, c_m2, c_m3, c_m4 = st.columns(4)
         c_m1.metric("População Residente (Rural)", "111 pessoas", "100% Território Quilombola")
-        c_m2.metric("Homens / Mulheres", "57 H  |  54 M", "Protagonismo produtivo feminino")
+        c_m2.metric("Distribuição por Sexo", "57 Homens | 54 Mulheres", "Equilíbrio demográfico")
         c_m3.metric("Força Produtiva (30–59 anos)", "55 residentes", "49,5% da população")
-        c_m4.metric("Jovens (0–29) e Idosos (60+)", "41 jovens  |  15 idosos", "Guardiões dos saberes")
+        c_m4.metric("Jovens (0–29) e Idosos (60+)", "41 jovens | 15 idosos", "Guardiões dos saberes")
 
-        with st.expander("🔍 Ver distribuição completa por faixa etária (Tabela 10090)"):
+        with st.expander("🔍 Ver detalhamento por faixa etária (Tabela 10090)"):
             f1, f2, f3, f4 = st.columns(4)
             f1.info("**0 a 14 anos:** 23 residentes (20,7%)")
             f2.info("**15 a 29 anos:** 18 residentes (16,2%)")
@@ -111,7 +118,35 @@ with aba_vitrine_dados:
 
     st.divider()
 
-    st.subheader("🥖🌿 Iniciativas Produtivas em Destaque")
+    # Pilares do Projeto
+    col_esq, col_dir = st.columns(2)
+    with col_esq:
+        st.subheader("🎯 Problema a Resolver")
+        st.write("A ausência de divulgação dos produtos em veículos de comunicação, somada à dificuldade de acesso a ferramentas de gestão e comunicação digital, restringe oportunidades de fortalecimento econômico — apesar da forte identidade própria de produção e do território. Além disso, informações públicas sobre esses territórios nem sempre são utilizadas de maneira integrada para apoiar o planejamento de ações sustentáveis.")
+        
+        st.subheader("👥 Público Beneficiado")
+        st.write("Moradores e produtores da Comunidade Quilombola Chácara do Buriti, em Campo Grande (MS), com potencial de aplicação em outras comunidades quilombolas de Mato Grosso do Sul.")
+        
+        st.subheader("🤖 Papel da Inteligência Artificial")
+        st.write("A IA auxilia na organização e classificação das informações, elaboração de descrições de produtos, identificação de oportunidades de melhoria nas estratégias de divulgação e apoio ao planejamento de ações sustentáveis. Todas as informações são verificadas pela equipe e validadas pelos participantes, respeitando a identidade cultural, os conhecimentos tradicionais e a privacidade dos envolvidos.")
+
+    with col_dir:
+        st.subheader("💡 Solução Proposta")
+        st.write("O EcoCidadania integra dados públicos (indicadores organizados pelo Observatório da Cidadania de Mato Grosso do Sul - OCMS), inteligência artificial, gestão e comunicação em três funcionalidades: 1. Mapeamento de iniciativas produtivas; 2. Planejamento de estratégias de valorização e sustentabilidade; 3. Vitrine digital para divulgação de produtos, atividades econômicas e práticas sustentáveis.")
+        
+        st.subheader("🌍 Impacto Esperado e Alinhamento ODS")
+        st.write("Contribuir para a valorização da produção local e dos saberes tradicionais, ampliar a visibilidade das iniciativas econômicas comunitárias e incentivar práticas sustentáveis de produção e consumo:")
+        st.markdown("""
+        * **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*
+        * **ODS 8:** Trabalho Decente e Crescimento Econômico
+        * **ODS 10:** Redução das Desigualdades
+        """)
+
+# --- ABA 2: VITRINE DIGITAL & QR CODE ---
+with aba_vitrine:
+    st.header("🏪 Vitrine Digital — Iniciativas Produtivas da Chácara do Buriti")
+    st.markdown("Divulgação das atividades econômicas locais, práticas sustentáveis e rastreabilidade para fortalecimento comunitário.")
+
     v1, v2, v3 = st.columns(3)
     
     with v1:
@@ -138,47 +173,3 @@ with aba_vitrine_dados:
     st.divider()
 
     st.subheader("🏷️ Gerador de Etiqueta QR Code (Comunicação & Rastreabilidade)")
-    st.caption("Gere uma etiqueta inteligente que conecta o produto ao perfil territorial e cultural da Chácara do Buriti.")
-    
-    col_in1, col_in2, col_in3 = st.columns(3)
-    produto = col_in1.text_input("Produto para Etiqueta:", value="Pão Caseiro da Padaria Vó Arlinda")
-    produtor = col_in2.text_input("Família / Grupo Produtor:", value="Associação das Mulheres - Chácara do Buriti")
-    lote = col_in3.text_input("Ponto de Venda / Feira:", value="Feira Agroecológica - Campo Grande/MS")
-    
-    if st.button("Gerar Vitrine Mobile e Etiqueta QR Code", type="primary"):
-        with st.spinner("Integrando dados territoriais e história do produto..."):
-            prompt_mkt = f"""
-            Com base nos dados do projeto EcoCidadania ({saber_verde}), crie uma descrição curta e impactante (máximo 5 linhas) para aparecer no celular de um consumidor que escaneou o QR Code do produto '{produto}', produzido por '{produtor}' ({lote}). 
-            Inclua obrigatoriamente:
-            - A origem na Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande/MS, onde vivem 111 residentes quilombolas);
-            - A produção livre de agrotóxicos e o alinhamento com o consumo responsável (ODS 12).
-            """
-            try:
-                texto_cliente, _ = consultar_ia_segura(client, [prompt_mkt], temp=0.4)
-                
-                qr = qrcode.QRCode(version=1, box_size=6, border=2)
-                qr.add_data(f"ECOCIDADANIA - CHACARA DO BURITI (MS)\n111 Residentes Quilombolas | IBGE/OCMS\nProduto: {produto}\nProdutor: {produtor}\n\n{texto_cliente}")
-                qr.make(fit=True)
-                img_qr = qr.make_image(fill_color="black", back_color="white")
-                
-                buf = BytesIO()
-                img_qr.save(buf, format="PNG")
-                
-                col_qr, col_preview = st.columns(2)
-                with col_qr:
-                    st.image(buf.getvalue(), caption="Etiqueta Pronta para Impressão")
-                    st.download_button("Baixar Imagem do QR Code", data=buf.getvalue(), file_name="etiqueta_ecocidadania_buriti.png", mime="image/png")
-                with col_preview:
-                    st.markdown("### 📱 Visualização no Celular do Consumidor:")
-                    st.success(f"**{produto}**\n\n📍 *Comunidade Quilombola Chácara do Buriti (111 residentes — Campo Grande/MS)*\n\n👩‍🌾 *{produtor} | {lote}*\n\n{texto_cliente}")
-            except Exception as erro:
-                st.error(f"⚠️ {erro}")
-
-with aba_projeto:
-    st.header("EcoCidadania: Economia e Saberes Quilombolas")
-    st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
-    st.divider()
-
-    col_esq, col_dir = st.columns(2)
-    with col_esq:
-        st.subheader("🎯 Problema a Resolver")
