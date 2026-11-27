@@ -28,12 +28,34 @@ with st.expander("📖 Conhecer o Projeto EcoCidadania e Dados do Território (I
 
 st.divider()
 
-# --- RESTANTE EXATAMENTE IGUAL AO SEU CÓDIGO ORIGINAL ---
-MODELOS_RESERVA = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-pro"]
+# Descobre automaticamente os modelos ativos na sua chave API para nunca dar erro 404
+@st.cache_data(ttl=3600)
+def obter_modelos_ativos(_client):
+    ativos = []
+    try:
+        for m in _client.models.list():
+            nome = m.name.replace("models/", "")
+            acoes = getattr(m, "supported_actions", []) or getattr(m, "supported_generation_methods", []) or []
+            if "gemini" in nome.lower() and ("generateContent" in acoes or not acoes):
+                if "embedding" not in nome.lower() and "vision" not in nome.lower() and "image" not in nome.lower():
+                    ativos.append(nome)
+    except Exception:
+        pass
+    
+    # Prioriza modelos Flash (mais rápidos e com maior limite gratuito)
+    ativos.sort(key=lambda x: (0 if "flash" in x else 1, x))
+    
+    # Lista de segurança caso a listagem falhe
+    padrao = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+    for p in padrao:
+        if p not in ativos:
+            ativos.append(p)
+    return ativos
 
 def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
+    modelos = obter_modelos_ativos(client)
     ultimo_erro = ""
-    for modelo in MODELOS_RESERVA:
+    for modelo in modelos:
         try:
             config = types.GenerateContentConfig(temperature=temp)
             if instrucao:
@@ -47,9 +69,9 @@ def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
             return resposta.text, modelo
         except Exception as e:
             ultimo_erro = str(e)
-            time.sleep(1)
+            time.sleep(0.5)
             continue
-    raise Exception(f"Todos os servidores gratuitos estão ocupados no momento. Tente novamente em 30 segundos. (Detalhe: {ultimo_erro})")
+    raise Exception(f"Não foi possível conectar aos modelos no momento. Tente novamente em alguns segundos. (Detalhe: {ultimo_erro})")
 
 api_key = st.secrets.get("GEMINI_API_KEY", "")
 
@@ -163,7 +185,7 @@ with aba2:
                     st.image(buf.getvalue(), caption="Etiqueta para Embalagem")
                     st.download_button("Baixar QR Code", data=buf.getvalue(), file_name="etiqueta_buriti.png", mime="image/png")
                 with col_preview:
-                    st.markdown("### 📱 O que o cliente vê ao apontar a câmera:")
+                    st.markdown("### 📱 O que cliente vê ao apontar a câmera:")
                     st.info(f"**{produto}**\n\n*{produtor} — {lote}*\n\n{texto_cliente}")
             except Exception as erro:
                 st.error(f"⚠️ {erro}")
