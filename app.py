@@ -8,7 +8,7 @@ import time
 st.set_page_config(page_title="EcoCidadania | Saberes e Vitrine Quilombola", page_icon="🌱", layout="wide")
 
 st.title("🌱 EcoCidadania: Economia e Saberes Quilombolas")
-st.caption("Dados públicos (OCMS/IBGE), inteligência artificial e comunicação para o desenvolvimento sustentável — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
+st.caption("Dados públicos (OCMS / IBGE, Censo 2022), inteligência artificial e comunicação para o desenvolvimento sustentável — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
 
 MODELOS_RESERVA = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-pro"]
 
@@ -50,14 +50,14 @@ with st.sidebar:
     st.subheader("📚 Base de Saberes & Dados")
     
     saber_verde = st.text_area(
-        "🟢 Nível Verde (Público - Território, Censo & Cultura):",
-        value="O projeto EcoCidadania: Economia e Saberes Quilombolas integra dados públicos (OCMS/IBGE), inteligência artificial e comunicação para fortalecer a Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande - MS, Cerrado). Segundo a Tabela 10090 do IBGE, o território possui 111 residentes rurais (57 homens e 54 mulheres; sendo 23 de 0-14 anos, 18 de 15-29 anos, 55 de 30-59 anos e 15 com 60 anos ou mais). A produção local é livre de venenos, baseada na agricultura familiar e no protagonismo das mulheres, como na Padaria Vó Arlinda, alinhada aos ODS 8, 10 e 12.",
+        "🟢 Nível Verde (Público - Território, Censo 2022 & Cultura):",
+        value="O projeto EcoCidadania: Economia e Saberes Quilombolas integra dados públicos (OCMS e IBGE, Censo 2022 - Tabela 10090), inteligência artificial e comunicação para fortalecer a Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande - MS, Cerrado). Segundo o IBGE, Censo 2022, o território possui 111 residentes em área rural (57 homens e 54 mulheres; sendo 23 de 0 a 14 anos, 18 de 15 a 29 anos, 55 de 30 a 59 anos e 15 com 60 anos ou mais). A produção local é livre de venenos, baseada na agricultura familiar e no protagonismo das mulheres, como na Padaria Vó Arlinda, alinhada aos ODS 8, 10 e 12.",
         height=160
     )
     
     saber_amarelo = st.text_area(
         "🟡 Nível Amarelo (Restrito - Manejo & Controle de Pragas):",
-        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante. Estratégia: superar a ausência de divulgação em veículos locais com vitrines digitais e etiquetas QR Code.",
+        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante. Estratégia: fortalecer a divulgação comunitária com vitrines digitais e etiquetas QR Code.",
         height=130
     )
 
@@ -84,58 +84,66 @@ BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-# Ordem definida: 1º Projeto e Dados | 2º Vitrine | 3º Saberes e Controle de Pragas
 aba_projeto, aba_vitrine, aba_assistente = st.tabs([
     "📖 1. Conhecer o Projeto & Dados", 
     "🏪 2. Vitrine Digital & QR Code",
     "💬 3. Saberes da Roça & Controle de Pragas"
 ])
 
-# --- ABA 1: APRESENTAÇÃO DO PROJETO E DADOS POPULACIONAIS ---
+# --- ABA 1: APRESENTAÇÃO DO PROJETO (OBJETIVOS) E DADOS POPULACIONAIS ---
 with aba_projeto:
     st.header("EcoCidadania: Economia e Saberes Quilombolas")
     st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
     
     st.divider()
 
-    # Dados Populacionais (Tabela 10090 - IBGE / OCMS)
+    # Dados Populacionais (IBGE, Censo 2022 - Tabela 10090)
     with st.container(border=True):
-        st.subheader("📊 Retrato Demográfico do Território (IBGE - Tabela 10090 | OCMS)")
-        st.caption("Contextualização territorial da Comunidade Quilombola Chácara do Buriti (Zona Rural — Campo Grande/MS)")
+        st.subheader("📊 Retrato Demográfico do Território")
+        st.caption("Fonte: IBGE, Censo 2022 (Tabela 10090) | Contextualização: Observatório da Cidadania de Mato Grosso do Sul (OCMS)")
         
         c_m1, c_m2, c_m3, c_m4 = st.columns(4)
-        c_m1.metric("População Residente (Rural)", "111 pessoas", "100% Território Quilombola")
+        c_m1.metric("População Residente", "111 residentes", "Situação: RURAL")
         c_m2.metric("Distribuição por Sexo", "57 Homens | 54 Mulheres", "Equilíbrio demográfico")
-        c_m3.metric("Força Produtiva (30–59 anos)", "55 residentes", "49,5% da população")
-        c_m4.metric("Jovens (0–29) e Idosos (60+)", "41 jovens | 15 idosos", "Guardiões dos saberes")
+        c_m3.metric("Faixa Adulta (30 a 59 anos)", "55 residentes", "49,5% da comunidade")
+        c_m4.metric("Jovens e Idosos", "41 jovens (0–29) | 15 idosos (60+)", "Transmissão intergeracional")
 
-        with st.expander("🔍 Ver detalhamento por faixa etária (Tabela 10090)"):
+        with st.expander("🔍 Ver detalhamento por faixa etária (IBGE, Censo 2022)"):
             f1, f2, f3, f4 = st.columns(4)
-            f1.info("**0 a 14 anos:** 23 residentes (20,7%)")
-            f2.info("**15 a 29 anos:** 18 residentes (16,2%)")
-            f3.info("**30 a 59 anos:** 55 residentes (49,5%)")
-            f4.info("**60 anos ou mais:** 15 residentes (13,5%)")
+            f1.info("**0 a 14 anos:** 23 residentes")
+            f2.info("**15 a 29 anos:** 18 residentes")
+            f3.info("**30 a 59 anos:** 55 residentes")
+            f4.info("**60 anos ou mais:** 15 residentes")
 
     st.divider()
 
-    # Pilares do Projeto
+    # Objetivos e Estrutura do Projeto
     col_esq, col_dir = st.columns(2)
     with col_esq:
-        st.subheader("🎯 Problema a Resolver")
-        st.write("A ausência de divulgação dos produtos em veículos de comunicação, somada à dificuldade de acesso a ferramentas de gestão e comunicação digital, restringe oportunidades de fortalecimento econômico — apesar da forte identidade própria de produção e do território. Além disso, informações públicas sobre esses territórios nem sempre são utilizadas de maneira integrada para apoiar o planejamento de ações sustentáveis.")
+        st.subheader("🎯 Objetivos do Projeto")
+        st.write("""
+        * **Organizar, valorizar e divulgar** iniciativas econômicas de comunidades quilombolas por meio da integração entre dados públicos, inteligência artificial, gestão e comunicação;
+        * **Integrar indicadores territoriais** organizados pelo Observatório da Cidadania de Mato Grosso do Sul (OCMS) e pelo IBGE (Censo 2022) para apoiar o planejamento de ações de desenvolvimento sustentável;
+        * **Ampliar a visibilidade da produção local** e dos saberes tradicionais, fortalecendo a economia comunitária e incentivando o consumo responsável;
+        * **Estruturar soluções replicáveis** a partir da Comunidade Quilombola Chácara do Buriti (Campo Grande - MS) para outros territórios quilombolas de Mato Grosso do Sul.
+        """)
         
         st.subheader("👥 Público Beneficiado")
-        st.write("Moradores e produtores da Comunidade Quilombola Chácara do Buriti, em Campo Grande (MS), com potencial de aplicação em outras comunidades quilombolas de Mato Grosso do Sul.")
-        
-        st.subheader("🤖 Papel da Inteligência Artificial")
-        st.write("A IA auxilia na organização e classificação das informações, elaboração de descrições de produtos, identificação de oportunidades de melhoria nas estratégias de divulgação e apoio ao planejamento de ações sustentáveis. Todas as informações são verificadas pela equipe e validadas pelos participantes, respeitando a identidade cultural, os conhecimentos tradicionais e a privacidade dos envolvidos.")
+        st.write("Moradores e produtores da **Comunidade Quilombola Chácara do Buriti**, em Campo Grande (MS), com potencial de aplicação em outras comunidades quilombolas de Mato Grosso do Sul.")
 
     with col_dir:
-        st.subheader("💡 Solução Proposta")
-        st.write("O EcoCidadania integra dados públicos (indicadores organizados pelo Observatório da Cidadania de Mato Grosso do Sul - OCMS), inteligência artificial, gestão e comunicação em três funcionalidades: 1. Mapeamento de iniciativas produtivas; 2. Planejamento de estratégias de valorização e sustentabilidade; 3. Vitrine digital para divulgação de produtos, atividades econômicas e práticas sustentáveis.")
+        st.subheader("💡 Eixos de Atuação (Solução Proposta)")
+        st.write("""
+        O protótipo estrutura-se em três funcionalidades principais:
+        1. **Mapeamento** de iniciativas produtivas locais;
+        2. **Planejamento** de estratégias de valorização e sustentabilidade;
+        3. **Vitrine digital** para divulgação de produtos, atividades econômicas e práticas sustentáveis.
+        """)
         
-        st.subheader("🌍 Impacto Esperado e Alinhamento ODS")
-        st.write("Contribuir para a valorização da produção local e dos saberes tradicionais, ampliar a visibilidade das iniciativas econômicas comunitárias e incentivar práticas sustentáveis de produção e consumo:")
+        st.subheader("🤖 Papel da Inteligência Artificial")
+        st.write("Auxiliar na organização e classificação das informações, elaboração de descrições de produtos, estratégias de divulgação e apoio ao planejamento de ações sustentáveis — com validação comunitária, respeito à identidade cultural e privacidade.")
+        
+        st.subheader("🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável (ODS)")
         st.markdown("""
         * **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*
         * **ODS 8:** Trabalho Decente e Crescimento Econômico
@@ -173,3 +181,6 @@ with aba_vitrine:
     st.divider()
 
     st.subheader("🏷️ Gerador de Etiqueta QR Code (Comunicação & Rastreabilidade)")
+    st.caption("Gere uma etiqueta inteligente que conecta o produto ao perfil territorial (111 residentes — IBGE, Censo 2022) e cultural da Chácara do Buriti.")
+    
+    col_in1, col_in2, col_in3 = st.columns(3)
