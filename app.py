@@ -19,12 +19,7 @@ def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
             config = types.GenerateContentConfig(temperature=temp)
             if instrucao:
                 config.system_instruction = instrucao
-                
-            resposta = client.models.generate_content(
-                model=modelo,
-                contents=conteudos,
-                config=config
-            )
+            resposta = client.models.generate_content(model=modelo, contents=conteudos, config=config)
             return resposta.text, modelo
         except Exception as e:
             ultimo_erro = str(e)
@@ -41,10 +36,7 @@ with st.sidebar:
     else:
         st.success("✅ Sistema Conectado (Chave Segura)")
     
-    perfil = st.radio(
-        "Selecione o Perfil de Acesso:",
-        ["Morador / Produtor (Nível Amarelo + Verde)", "Público / Consumidor (Apenas Nível Verde)"]
-    )
+    perfil = st.radio("Selecione o Perfil de Acesso:", ["Morador / Produtor (Nível Amarelo + Verde)", "Público / Consumidor (Apenas Nível Verde)"])
     
     st.divider()
     st.subheader("📚 Base de Saberes & Dados")
@@ -84,13 +76,8 @@ BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-aba_projeto, aba_vitrine, aba_assistente = st.tabs([
-    "📖 1. Conhecer o Projeto & Dados", 
-    "🏪 2. Vitrine Digital & QR Code",
-    "💬 3. Diálogo: Saberes da Roça & Pragas"
-])
+aba_projeto, aba_vitrine, aba_assistente = st.tabs(["📖 1. Conhecer o Projeto & Dados", "🏪 2. Vitrine Digital & QR Code", "💬 3. Diálogo: Saberes da Roça & Pragas"])
 
-# --- ABA 1: APRESENTAÇÃO DO PROJETO (OBJETIVOS) E DADOS POPULACIONAIS ---
 with aba_projeto:
     st.header("EcoCidadania: Economia e Saberes Quilombolas")
     st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
@@ -99,7 +86,6 @@ with aba_projeto:
     with st.container(border=True):
         st.subheader("📊 Retrato Demográfico do Território")
         st.caption("Fonte: IBGE, Censo 2022 (Tabela 10090) | Contextualização: Observatório da Cidadania de Mato Grosso do Sul (OCMS)")
-        
         c_m1, c_m2, c_m3 = st.columns(3)
         c_m1.metric("População Residente", "111 residentes", "Situação: RURAL")
         c_m2.metric("Mulheres", "54 mulheres", "48,6% da comunidade")
@@ -117,36 +103,18 @@ with aba_projeto:
     col_esq, col_dir = st.columns(2)
     with col_esq:
         st.subheader("🎯 Objetivos do Projeto")
-        st.write("""
-        * **Organizar, valorizar e divulgar** iniciativas econômicas de comunidades quilombolas por meio da integração entre dados públicos, inteligência artificial, gestão e comunicação;
-        * **Integrar indicadores territoriais** organizados pelo Observatório da Cidadania de Mato Grosso do Sul (OCMS) e pelo IBGE (Censo 2022) para apoiar o planejamento de ações de desenvolvimento sustentável;
-        * **Ampliar a visibilidade da produção local** e dos saberes tradicionais, fortalecendo a economia comunitária e incentivando o consumo responsável;
-        * **Estruturar soluções replicáveis** a partir da Comunidade Quilombola Chácara do Buriti (Campo Grande - MS) para outros territórios quilombolas de Mato Grosso do Sul.
-        """)
-        
+        st.write("* **Organizar, valorizar e divulgar** iniciativas econômicas de comunidades quilombolas por meio da integração entre dados públicos, inteligência artificial, gestão e comunicação;\n* **Integrar indicadores territoriais** organizados pelo Observatório da Cidadania de Mato Grosso do Sul (OCMS) e pelo IBGE (Censo 2022) para apoiar o planejamento de ações de desenvolvimento sustentável;\n* **Ampliar a visibilidade da produção local** e dos saberes tradicionais, fortalecendo a economia comunitária e incentivando o consumo responsável;\n* **Estruturar soluções replicáveis** a partir da Comunidade Quilombola Chácara do Buriti (Campo Grande - MS) para outros territórios quilombolas de Mato Grosso do Sul.")
         st.subheader("👥 Público Beneficiado")
         st.write("Moradores e produtores da **Comunidade Quilombola Chácara do Buriti**, em Campo Grande (MS), com potencial de aplicação em outras comunidades quilombolas de Mato Grosso do Sul.")
 
     with col_dir:
         st.subheader("💡 Eixos de Atuação (Solução Proposta)")
-        st.write("""
-        O protótipo estrutura-se em três funcionalidades principais:
-        1. **Mapeamento** de iniciativas produtivas locais;
-        2. **Planejamento** de estratégias de valorização e sustentabilidade;
-        3. **Vitrine digital** para divulgação de produtos, atividades econômicas e práticas sustentáveis.
-        """)
-        
+        st.write("O protótipo estrutura-se em três funcionalidades principais:\n1. **Mapeamento** de iniciativas produtivas locais;\n2. **Planejamento** de estratégias de valorização e sustentabilidade;\n3. **Vitrine digital** para divulgação de produtos, atividades econômicas e práticas sustentáveis.")
         st.subheader("🤖 Papel da Inteligência Artificial")
         st.write("Auxiliar na organização e classificação das informações, elaboração de descrições de produtos, estratégias de divulgação e apoio ao planejamento de ações sustentáveis — com validação comunitária, respeito à identidade cultural e privacidade.")
-        
         st.subheader("🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável (ODS)")
-        st.markdown("""
-        * **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*
-        * **ODS 8:** Trabalho Decente e Crescimento Econômico
-        * **ODS 10:** Redução das Desigualdades
-        """)
+        st.markdown("* **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*\n* **ODS 8:** Trabalho Decente e Crescimento Econômico\n* **ODS 10:** Redução das Desigualdades")
 
-# --- ABA 2: VITRINE DIGITAL & QR CODE COM PRÉVIA MOBILE VISUAL ---
 with aba_vitrine:
     st.header("🏪 Vitrine Digital — Iniciativas Produtivas da Chácara do Buriti")
     st.markdown("Divulgação das atividades econômicas locais, práticas sustentáveis e rastreabilidade para fortalecimento comunitário.")
@@ -158,14 +126,12 @@ with aba_vitrine:
             st.caption("Panificação Artesanal & Resgate Cultural")
             st.write("Pães caseiros, bolos de mandioca e quitandas produzidas pelas mulheres da comunidade com receitas tradicionais e ingredientes locais.")
             st.markdown("**Selo:** *Produção Quilombola • ODS 8 e 12*")
-
     with v2:
         with st.container(border=True):
             st.markdown("### 🥬 Hortaliças Agroecológicas")
             st.caption("Agricultura Familiar Livre de Agrotóxicos")
             st.write("Couve, alface, cheiro-verde e legumes cultivados no Cerrado com manejo biológico e controle natural de pragas.")
             st.markdown("**Selo:** *100% Sem Veneno • Cerrado Vivo*")
-
     with v3:
         with st.container(border=True):
             st.markdown("### 🍠 Raízes e Saberes da Terra")
@@ -178,6 +144,10 @@ with aba_vitrine:
     st.subheader("🏷️ Gerador de Etiqueta QR Code & Página do Comprador")
     st.caption("Gere a etiqueta para embalagem e visualize exatamente como a página com a história e imagem aparecerá no celular do comprador.")
     
+    opcoes_cat = ["🍞 Panificação Artesanal (Padaria Vó Arlinda)", "🥬 Hortaliças & Verduras Agroecológicas", "🍠 Raízes, Mandioca & Frutos do Cerrado"]
     col_in1, col_in2, col_in3 = st.columns(3)
-    categoria_img = col_in1.selectbox(
-        "Categoria do Produto (Define a Imagem):",
+    categoria_img = col_in1.selectbox("Categoria do Produto:", opcoes_cat)
+    produto = col_in2.text_input("Nome do Produto:", value="Pão Caseiro Tradicional da Padaria Vó Arlinda")
+    produtor = col_in3.text_input("Família / Grupo Produtor:", value="Associação das Mulheres — Chácara do Buriti")
+    
+    if st.button("Gerar QR Code e Simular Tela do Comprador", type="primary"):
