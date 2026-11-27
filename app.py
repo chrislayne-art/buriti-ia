@@ -57,8 +57,8 @@ with st.sidebar:
     
     saber_amarelo = st.text_area(
         "🟡 Nível Amarelo (Restrito - Manejo & Controle de Pragas):",
-        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante. Estratégia: fortalecer a divulgação comunitária com vitrines digitais e etiquetas QR Code.",
-        height=130
+        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. Para formigas cortadeiras: usar iscas naturais de gergelim ou farinha de osso ao redor dos canteiros. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante para fortalecer a raiz e evitar pragas. Adubação natural: compostagem com esterco curtido e folhas secas do Cerrado.",
+        height=140
     )
 
 if not api_key:
@@ -78,7 +78,7 @@ REGRAS ESTRITAS:
 1. Responda EXCLUSIVAMENTE com base nas informações fornecidas abaixo.
 2. Se o usuário perguntar sobre manejo agrícola ou controle de pragas e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
 3. Se a resposta não estiver no texto fornecido, diga: 'Ainda não temos esse saber registrado na base da Chácara do Buriti. Vamos conversar com os mais velhos ou com o Comitê Curador para registrar.' Nunca invente receitas, números ou técnicas.
-4. Use linguagem acolhedora, clara e direta.
+4. Mantenha um diálogo acolhedor, natural e claro, como uma conversa entre parceiros da comunidade.
 
 BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
@@ -87,17 +87,15 @@ BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 aba_projeto, aba_vitrine, aba_assistente = st.tabs([
     "📖 1. Conhecer o Projeto & Dados", 
     "🏪 2. Vitrine Digital & QR Code",
-    "💬 3. Saberes da Roça & Controle de Pragas"
+    "💬 3. Diálogo: Saberes da Roça & Pragas"
 ])
 
 # --- ABA 1: APRESENTAÇÃO DO PROJETO (OBJETIVOS) E DADOS POPULACIONAIS ---
 with aba_projeto:
     st.header("EcoCidadania: Economia e Saberes Quilombolas")
     st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
-    
     st.divider()
 
-    # Dados Populacionais (IBGE, Censo 2022 - Tabela 10090)
     with st.container(border=True):
         st.subheader("📊 Retrato Demográfico do Território")
         st.caption("Fonte: IBGE, Censo 2022 (Tabela 10090) | Contextualização: Observatório da Cidadania de Mato Grosso do Sul (OCMS)")
@@ -116,7 +114,6 @@ with aba_projeto:
 
     st.divider()
 
-    # Objetivos e Estrutura do Projeto
     col_esq, col_dir = st.columns(2)
     with col_esq:
         st.subheader("🎯 Objetivos do Projeto")
@@ -149,13 +146,12 @@ with aba_projeto:
         * **ODS 10:** Redução das Desigualdades
         """)
 
-# --- ABA 2: VITRINE DIGITAL & QR CODE ---
+# --- ABA 2: VITRINE DIGITAL & QR CODE COM PRÉVIA MOBILE VISUAL ---
 with aba_vitrine:
     st.header("🏪 Vitrine Digital — Iniciativas Produtivas da Chácara do Buriti")
     st.markdown("Divulgação das atividades econômicas locais, práticas sustentáveis e rastreabilidade para fortalecimento comunitário.")
 
     v1, v2, v3 = st.columns(3)
-    
     with v1:
         with st.container(border=True):
             st.markdown("### 🍞 Padaria Vó Arlinda")
@@ -179,8 +175,9 @@ with aba_vitrine:
 
     st.divider()
 
-    st.subheader("🏷️ Gerador de Etiqueta QR Code (Comunicação & Rastreabilidade)")
-    st.caption("Gere uma etiqueta inteligente que conecta o produto ao perfil territorial (111 residentes — IBGE, Censo 2022) e cultural da Chácara do Buriti.")
+    st.subheader("🏷️ Gerador de Etiqueta QR Code & Página do Comprador")
+    st.caption("Gere a etiqueta para embalagem e visualize exatamente como a página com a história e imagem aparecerá no celular do comprador.")
     
     col_in1, col_in2, col_in3 = st.columns(3)
-    produto = col_in1.text_input("Produto para Etiqueta:", value="Pão Caseiro da Padaria Vó Arlinda")
+    categoria_img = col_in1.selectbox(
+        "Categoria do Produto (Define a Imagem):",
