@@ -51,7 +51,7 @@ with st.sidebar:
     
     saber_verde = st.text_area(
         "🟢 Nível Verde (Público - Território, Censo 2022 & Cultura):",
-        value="O projeto EcoCidadania: Economia e Saberes Quilombolas integra dados públicos (OCMS e IBGE, Censo 2022 - Tabela 10090), inteligência artificial e comunicação para fortalecer a Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande - MS, Cerrado). Segundo o IBGE, Censo 2022, o território possui 111 residentes em área rural (57 homens e 54 mulheres; sendo 23 de 0 a 14 anos, 18 de 15 a 29 anos, 55 de 30 a 59 anos e 15 com 60 anos ou mais). A produção local é livre de venenos, baseada na agricultura familiar e no protagonismo das mulheres, como na Padaria Vó Arlinda, alinhada aos ODS 8, 10 e 12.",
+        value="O projeto EcoCidadania: Economia e Saberes Quilombolas integra dados públicos (OCMS e IBGE, Censo 2022 - Tabela 10090), inteligência artificial e comunicação para fortalecer a Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande - MS, Cerrado). Segundo o IBGE, Censo 2022, o território possui 111 residentes em área rural, sendo 57 homens e 54 mulheres (23 de 0 a 14 anos, 18 de 15 a 29 anos, 55 de 30 a 59 anos e 15 com 60 anos ou mais). A produção local é livre de venenos, baseada na agricultura familiar e no protagonismo das mulheres, como na Padaria Vó Arlinda, alinhada aos ODS 8, 10 e 12.",
         height=160
     )
     
@@ -102,18 +102,17 @@ with aba_projeto:
         st.subheader("📊 Retrato Demográfico do Território")
         st.caption("Fonte: IBGE, Censo 2022 (Tabela 10090) | Contextualização: Observatório da Cidadania de Mato Grosso do Sul (OCMS)")
         
-        c_m1, c_m2, c_m3, c_m4 = st.columns(4)
+        c_m1, c_m2, c_m3 = st.columns(3)
         c_m1.metric("População Residente", "111 residentes", "Situação: RURAL")
-        c_m2.metric("Distribuição por Sexo", "57 Homens | 54 Mulheres", "Equilíbrio demográfico")
-        c_m3.metric("Faixa Adulta (30 a 59 anos)", "55 residentes", "49,5% da comunidade")
-        c_m4.metric("Jovens e Idosos", "41 jovens (0–29) | 15 idosos (60+)", "Transmissão intergeracional")
+        c_m2.metric("Mulheres", "54 mulheres", "48,6% da comunidade")
+        c_m3.metric("Homens", "57 homens", "51,4% da comunidade")
 
-        with st.expander("🔍 Ver detalhamento por faixa etária (IBGE, Censo 2022)"):
-            f1, f2, f3, f4 = st.columns(4)
-            f1.info("**0 a 14 anos:** 23 residentes")
-            f2.info("**15 a 29 anos:** 18 residentes")
-            f3.info("**30 a 59 anos:** 55 residentes")
-            f4.info("**60 anos ou mais:** 15 residentes")
+        st.markdown("**Distribuição por Faixa Etária (IBGE, Censo 2022):**")
+        f1, f2, f3, f4 = st.columns(4)
+        f1.info("**0 a 14 anos:** 23 residentes")
+        f2.info("**15 a 29 anos:** 18 residentes")
+        f3.info("**30 a 59 anos:** 55 residentes")
+        f4.info("**60 anos ou mais:** 15 residentes")
 
     st.divider()
 
@@ -184,3 +183,4 @@ with aba_vitrine:
     st.caption("Gere uma etiqueta inteligente que conecta o produto ao perfil territorial (111 residentes — IBGE, Censo 2022) e cultural da Chácara do Buriti.")
     
     col_in1, col_in2, col_in3 = st.columns(3)
+    produto = col_in1.text_input("Produto para Etiqueta:", value="Pão Caseiro da Padaria Vó Arlinda")
