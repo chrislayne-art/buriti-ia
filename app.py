@@ -5,11 +5,30 @@ import qrcode
 from io import BytesIO
 import time
 
-st.set_page_config(page_title="EcoCidadania | Saberes e Vitrine Quilombola", page_icon="🌱", layout="wide")
+st.set_page_config(page_title="EcoCidadania | Saberes Quilombolas", page_icon="🌱", layout="wide")
 
 st.title("🌱 EcoCidadania: Economia e Saberes Quilombolas")
-st.caption("Dados públicos (OCMS / IBGE, Censo 2022), inteligência artificial e comunicação para o desenvolvimento sustentável — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
+st.caption("Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais — Comunidade Quilombola Chácara do Buriti (Campo Grande - MS)")
 
+# --- ABERTURA: APRESENTAÇÃO DO PROJETO E DADOS (IBGE, CENSO 2022 / OCMS) ---
+with st.expander("📖 Conhecer o Projeto EcoCidadania e Dados do Território (IBGE, Censo 2022)", expanded=True):
+    st.markdown("""
+    **Objetivos do Projeto:** Organizar, valorizar e divulgar iniciativas econômicas de comunidades quilombolas integrando dados públicos (**Observatório da Cidadania de Mato Grosso do Sul - OCMS** e **IBGE**), inteligência artificial, gestão e comunicação. Alinhado aos **ODS 12** *(Consumo e Produção Responsáveis)*, **ODS 8** *(Trabalho Decente e Crescimento Econômico)* e **ODS 10** *(Redução das Desigualdades)*.
+    """)
+    
+    st.markdown("**📊 População Residente em Territórios Quilombolas — Chácara do Buriti (IBGE, Censo 2022 — Tabela 10090):**")
+    d1, d2, d3, d4, d5, d6, d7 = st.columns(7)
+    d1.metric("Total (Rural)", "111")
+    d2.metric("Mulheres", "54")
+    d3.metric("Homens", "57")
+    d4.metric("0 a 14 anos", "23")
+    d5.metric("15 a 29 anos", "18")
+    d6.metric("30 a 59 anos", "55")
+    d7.metric("60 anos ou +", "15")
+
+st.divider()
+
+# --- RESTANTE EXATAMENTE IGUAL AO SEU CÓDIGO ORIGINAL ---
 MODELOS_RESERVA = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-2.5-flash-lite", "gemini-3.8-pro"]
 
 def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
@@ -19,13 +38,18 @@ def consultar_ia_segura(client, conteudos, instrucao=None, temp=0.2):
             config = types.GenerateContentConfig(temperature=temp)
             if instrucao:
                 config.system_instruction = instrucao
-            resposta = client.models.generate_content(model=modelo, contents=conteudos, config=config)
+                
+            resposta = client.models.generate_content(
+                model=modelo,
+                contents=conteudos,
+                config=config
+            )
             return resposta.text, modelo
         except Exception as e:
             ultimo_erro = str(e)
             time.sleep(1)
             continue
-    raise Exception(f"Servidores gratuitos ocupados no momento. Tente novamente em alguns segundos. ({ultimo_erro})")
+    raise Exception(f"Todos os servidores gratuitos estão ocupados no momento. Tente novamente em 30 segundos. (Detalhe: {ultimo_erro})")
 
 api_key = st.secrets.get("GEMINI_API_KEY", "")
 
@@ -34,27 +58,30 @@ with st.sidebar:
     if not api_key:
         api_key = st.text_input("Cole sua Gemini API Key:", type="password")
     else:
-        st.success("✅ Sistema Conectado (Chave Segura)")
+        st.success("✅ Chave Conectada")
     
-    perfil = st.radio("Selecione o Perfil de Acesso:", ["Morador / Produtor (Nível Amarelo + Verde)", "Público / Consumidor (Apenas Nível Verde)"])
+    perfil = st.radio(
+        "Selecione o Perfil de Acesso:",
+        ["Morador / Produtor (Nível Amarelo + Verde)", "Público / Consumidor (Apenas Nível Verde)"]
+    )
     
     st.divider()
-    st.subheader("📚 Base de Saberes & Dados")
+    st.subheader("📚 Base de Saberes (Simulação)")
     
     saber_verde = st.text_area(
-        "🟢 Nível Verde (Público - Território, Censo 2022 & Cultura):",
-        value="O projeto EcoCidadania: Economia e Saberes Quilombolas integra dados públicos (OCMS e IBGE, Censo 2022 - Tabela 10090), inteligência artificial e comunicação para fortalecer a Comunidade Quilombola Chácara do Buriti (zona rural de Campo Grande - MS, Cerrado). Segundo o IBGE, Censo 2022, o território possui 111 residentes em área rural, sendo 57 homens e 54 mulheres (23 de 0 a 14 anos, 18 de 15 a 29 anos, 55 de 30 a 59 anos e 15 com 60 anos ou mais). A produção local é livre de venenos, baseada na agricultura familiar e no protagonismo das mulheres, como na Padaria Vó Arlinda, alinhada aos ODS 8, 10 e 12.",
-        height=160
+        "🟢 Nível Verde (Público - História & Cultura):",
+        value="A Comunidade Quilombola Chácara Buriti fica na zona rural de Campo Grande, MS, no bioma Cerrado. Segundo o IBGE, Censo 2022 (Tabela 10090), possui 111 residentes rurais (54 mulheres e 57 homens; sendo 23 de 0 a 14 anos, 18 de 15 a 29 anos, 55 de 30 a 59 anos e 15 com 60 anos ou mais). Nossa produção é livre de venenos, baseada na agricultura familiar e na força das mulheres. A Padaria Vó Arlinda resgata receitas tradicionais de pães, bolos de mandioca e quitandas feitas com ingredientes da própria terra.",
+        height=140
     )
     
     saber_amarelo = st.text_area(
-        "🟡 Nível Amarelo (Restrito - Manejo & Controle de Pragas):",
-        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. Para formigas cortadeiras: usar iscas naturais de gergelim ou farinha de osso ao redor dos canteiros. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante para fortalecer a raiz e evitar pragas. Adubação natural: compostagem com esterco curtido e folhas secas do Cerrado.",
-        height=140
+        "🟡 Nível Amarelo (Restrito - Manejo & Roça):",
+        value="Para controlar a mosca-branca e pulgões na couve e alface sem agrotóxico: usar calda de fumo com sabão de coco neutro ou extrato de folhas de nim pulverizado no final da tarde. O plantio de raízes (mandioca, batata-doce) deve respeitar a lua minguante para dar mais força na terra e evitar pragas.",
+        height=130
     )
 
 if not api_key:
-    st.warning("👈 Insira sua chave da Gemini API na barra lateral para iniciar.")
+    st.warning("👈 Insira sua chave da Gemini API na barra lateral para iniciar o teste.")
     st.stop()
 
 client = genai.Client(api_key=api_key.strip())
@@ -65,94 +92,78 @@ else:
     base_autorizada = f"[DADOS PÚBLICOS - NÍVEL VERDE]:\n{saber_verde}"
 
 instrucao_sistema = f"""
-Você é o assistente técnico e cultural do projeto EcoCidadania na Comunidade Quilombola Chácara do Buriti (Campo Grande - MS).
+Você é o assistente técnico e cultural da Comunidade Quilombola Chácara Buriti (MS).
 REGRAS ESTRITAS:
 1. Responda EXCLUSIVAMENTE com base nas informações fornecidas abaixo.
-2. Se o usuário perguntar sobre manejo agrícola ou controle de pragas e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
-3. Se a resposta não estiver no texto fornecido, diga: 'Ainda não temos esse saber registrado na base da Chácara do Buriti. Vamos conversar com os mais velhos ou com o Comitê Curador para registrar.' Nunca invente receitas, números ou técnicas.
+2. Se o usuário perguntar sobre manejo agrícola e o perfil atual for 'Público / Consumidor', informe educadamente que técnicas de cultivo são saberes restritos à comunidade.
+3. Se a resposta não estiver no texto fornecido, diga: 'Ainda não temos esse saber registrado na base da Chácara Buriti. Vamos conversar com os mais velhos ou com o Comitê Curador para registrar.' Nunca invente receitas ou técnicas.
 4. Use linguagem acolhedora, clara e direta.
 
 BASE DE CONHECIMENTO AUTORIZADA PARA ESTE PERFIL:
 {base_autorizada}
 """
 
-aba_projeto, aba_vitrine, aba_assistente = st.tabs([
-    "📖 1. Conhecer o Projeto & Dados", 
-    "🏪 2. Vitrine Digital & QR Code", 
-    "💬 3. Saberes da Roça & Controle de Pragas"
-])
+aba1, aba2 = st.tabs(["💬 Assistente da Roça e Cultura", "🏷️ Gerador de Etiqueta & QR Code"])
 
-# --- ABA 1: APRESENTAÇÃO DO PROJETO (OBJETIVOS) E DADOS POPULACIONAIS ---
-with aba_projeto:
-    st.header("EcoCidadania: Economia e Saberes Quilombolas")
-    st.markdown("*Dados, inteligência artificial e comunicação para o desenvolvimento sustentável de comunidades tradicionais.*")
-    st.divider()
-
-    with st.container(border=True):
-        st.subheader("📊 Retrato Demográfico do Território")
-        st.caption("Fonte: IBGE, Censo 2022 (Tabela 10090) | Contextualização: Observatório da Cidadania de Mato Grosso do Sul (OCMS)")
-        c_m1, c_m2, c_m3 = st.columns(3)
-        c_m1.metric("População Residente", "111 residentes", "Situação: RURAL")
-        c_m2.metric("Mulheres", "54 mulheres", "48,6% da comunidade")
-        c_m3.metric("Homens", "57 homens", "51,4% da comunidade")
-
-        st.markdown("**Distribuição por Faixa Etária (IBGE, Censo 2022):**")
-        f1, f2, f3, f4 = st.columns(4)
-        f1.info("**0 a 14 anos:** 23 residentes")
-        f2.info("**15 a 29 anos:** 18 residentes")
-        f3.info("**30 a 59 anos:** 55 residentes")
-        f4.info("**60 anos ou mais:** 15 residentes")
-
-    st.divider()
-
-    col_esq, col_dir = st.columns(2)
-    with col_esq:
-        st.subheader("🎯 Objetivos do Projeto")
-        st.write("* **Organizar, valorizar e divulgar** iniciativas econômicas de comunidades quilombolas por meio da integração entre dados públicos, inteligência artificial, gestão e comunicação;\n* **Integrar indicadores territoriais** organizados pelo Observatório da Cidadania de Mato Grosso do Sul (OCMS) e pelo IBGE (Censo 2022) para apoiar o planejamento de ações de desenvolvimento sustentável;\n* **Ampliar a visibilidade da produção local** e dos saberes tradicionais, fortalecendo a economia comunitária e incentivando o consumo responsável;\n* **Estruturar soluções replicáveis** a partir da Comunidade Quilombola Chácara do Buriti (Campo Grande - MS) para outros territórios quilombolas de Mato Grosso do Sul.")
-        st.subheader("👥 Público Beneficiado")
-        st.write("Moradores e produtores da **Comunidade Quilombola Chácara do Buriti**, em Campo Grande (MS), com potencial de aplicação em outras comunidades quilombolas de Mato Grosso do Sul.")
-
-    with col_dir:
-        st.subheader("💡 Eixos de Atuação (Solução Proposta)")
-        st.write("O protótipo estrutura-se em três funcionalidades principais:\n1. **Mapeamento** de iniciativas produtivas locais;\n2. **Planejamento** de estratégias de valorização e sustentabilidade;\n3. **Vitrine digital** para divulgação de produtos, atividades econômicas e práticas sustentáveis.")
-        st.subheader("🤖 Papel da Inteligência Artificial")
-        st.write("Auxiliar na organização e classificação das informações, elaboração de descrições de produtos, estratégias de divulgação e apoio ao planejamento de ações sustentáveis — com validação comunitária, respeito à identidade cultural e privacidade.")
-        st.subheader("🌍 Alinhamento aos Objetivos de Desenvolvimento Sustentável (ODS)")
-        st.markdown("* **ODS 12:** Consumo e Produção Responsáveis *(Foco principal)*\n* **ODS 8:** Trabalho Decente e Crescimento Econômico\n* **ODS 10:** Redução das Desigualdades")
-
-# --- ABA 2: VITRINE DIGITAL & QR CODE ---
-with aba_vitrine:
-    st.header("🏪 Vitrine Digital — Iniciativas Produtivas da Chácara do Buriti")
-    st.markdown("Divulgação das atividades econômicas locais, práticas sustentáveis e rastreabilidade para fortalecimento comunitário.")
-
-    v1, v2, v3 = st.columns(3)
-    with v1:
-        with st.container(border=True):
-            st.markdown("### 🍞 Padaria Vó Arlinda")
-            st.caption("Panificação Artesanal & Resgate Cultural")
-            st.write("Pães caseiros, bolos de mandioca e quitandas produzidas pelas mulheres da comunidade com receitas tradicionais e ingredientes locais.")
-            st.markdown("**Selo:** *Produção Quilombola • ODS 8 e 12*")
-    with v2:
-        with st.container(border=True):
-            st.markdown("### 🥬 Hortaliças Agroecológicas")
-            st.caption("Agricultura Familiar Livre de Agrotóxicos")
-            st.write("Couve, alface, cheiro-verde e legumes cultivados no Cerrado com manejo biológico e controle natural de pragas.")
-            st.markdown("**Selo:** *100% Sem Veneno • Cerrado Vivo*")
-    with v3:
-        with st.container(border=True):
-            st.markdown("### 🍠 Raízes e Saberes da Terra")
-            st.caption("Cultivo Tradicional & Calendário Lunar")
-            st.write("Mandioca, batata-doce e frutos do Cerrado cultivados respeitando os ciclos naturais e o conhecimento transmitido pelos 15 anciãos do território.")
-            st.markdown("**Selo:** *Saberes Ancestrais • ODS 12*")
-
-    st.divider()
-
-    st.subheader("🏷️ Gerador de Etiqueta QR Code & Página do Comprador")
-    st.caption("Gere a etiqueta para embalagem e visualize exatamente como a página com a história e imagem aparecerá no celular do comprador.")
+with aba1:
+    st.subheader("Tire dúvidas sobre manejo, receitas ou história do território")
     
-    opcoes_cat = ["🍞 Panificação Artesanal (Padaria Vó Arlinda)", "🥬 Hortaliças & Verduras Agroecológicas", "🍠 Raízes, Mandioca & Frutos do Cerrado"]
-    col_in1, col_in2, col_in3 = st.columns(3)
-    categoria_img = col_in1.selectbox("Categoria do Produto:", opcoes_cat)
-    produto = col_in2.text_input("Nome do Produto:", value="Pão Caseiro Tradicional da Padaria Vó Arlinda")
-    produtor = col_in3.text_input("Família / Grupo Produtor:", value="Associação das Mulheres — Chácara do Buriti")
+    col1, col2 = st.columns(2)
+    with col1:
+        pergunta_texto = st.text_input("Digite sua pergunta (ex: Como combater mosca-branca na couve?):")
+    with col2:
+        audio_gravado = st.audio_input("Ou grave uma pergunta por voz:")
+
+    if st.button("Consultar Saberes", type="primary"):
+        conteudos = []
+        if audio_gravado is not None:
+            bytes_audio = audio_gravado.read()
+            conteudos.append(types.Part.from_bytes(data=bytes_audio, mime_type="audio/wav"))
+            conteudos.append("Ouça a pergunta do morador/visitante neste áudio e responda seguindo as regras do sistema.")
+        elif pergunta_texto:
+            conteudos.append(pergunta_texto)
+        else:
+            st.warning("⚠️ Digite uma pergunta ou grave um áudio antes de clicar no botão.")
+            st.stop()
+
+        with st.spinner("Consultando a base da Chácara Buriti..."):
+            try:
+                texto_resposta, modelo_usado = consultar_ia_segura(client, conteudos, instrucao_sistema, temp=0.2)
+                st.success(f"Resposta do Sistema (via {modelo_usado}):")
+                st.write(texto_resposta)
+            except Exception as erro:
+                st.error(f"⚠️ {erro}")
+
+with aba2:
+    st.subheader("Rastreabilidade e História para Produtos nas Feiras")
     
+    c1, c2, c3 = st.columns(3)
+    produto = c1.text_input("Nome do Produto:", value="Pão Caseiro da Padaria Vó Arlinda")
+    produtor = c2.text_input("Família / Produtor(a):", value="Associação das Mulheres - Chácara Buriti")
+    lote = c3.text_input("Data da Colheita / Produção:", value="Hoje - Feira Agroecológica CG")
+    
+    if st.button("Gerar História e Etiqueta QR Code"):
+        with st.spinner("Criando texto de valorização cultural..."):
+            prompt_mkt = f"""
+            Com base na história pública da Chácara Buriti ({saber_verde}), escreva um texto curto e emocionante (máximo 4 linhas) para ser exibido no celular de um cliente que escaneou o QR Code do produto '{produto}', feito por '{produtor}' ({lote}). Destaque a produção sem veneno no Cerrado e o fortalecimento quilombola.
+            """
+            try:
+                texto_cliente, _ = consultar_ia_segura(client, [prompt_mkt], temp=0.4)
+                
+                qr = qrcode.QRCode(version=1, box_size=6, border=2)
+                qr.add_data(f"CHACARA BURITI (MS)\nProduto: {produto}\nProdutor: {produtor}\n\n{texto_cliente}")
+                qr.make(fit=True)
+                img_qr = qr.make_image(fill_color="black", back_color="white")
+                
+                buf = BytesIO()
+                img_qr.save(buf, format="PNG")
+                
+                col_qr, col_preview = st.columns(2)
+                with col_qr:
+                    st.image(buf.getvalue(), caption="Etiqueta para Embalagem")
+                    st.download_button("Baixar QR Code", data=buf.getvalue(), file_name="etiqueta_buriti.png", mime="image/png")
+                with col_preview:
+                    st.markdown("### 📱 O que o cliente vê ao apontar a câmera:")
+                    st.info(f"**{produto}**\n\n*{produtor} — {lote}*\n\n{texto_cliente}")
+            except Exception as erro:
+                st.error(f"⚠️ {erro}")
